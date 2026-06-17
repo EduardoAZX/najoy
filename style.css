@@ -986,11 +986,14 @@
     .footer__inner {
       display: flex;
       flex-direction: column;
+      align-items: center;
+      text-align: center;
       gap: 16px;
     }
     .footer__brand {
       display: flex;
       flex-direction: column;
+      align-items: center;
       gap: 5px;
     }
     .footer__name {
@@ -1009,6 +1012,7 @@
     .footer__links {
       display: flex;
       flex-direction: column;
+      align-items: center;
       gap: 8px;
     }
     .footer__disclaimer {
@@ -1020,15 +1024,17 @@
       opacity: .7;
       border-top: 1px solid var(--line);
       padding-top: 16px;
+      text-align: center;
     }
     @media (min-width: 640px) {
       .footer__inner {
         flex-direction: row;
         justify-content: space-between;
         align-items: center;
+        text-align: left;
       }
+      .footer__brand { align-items: flex-start; }
       .footer__links { align-items: flex-end; }
-      .footer__disclaimer { text-align: center; }
     }
 
     /* ══════════════════════════════════════
@@ -1305,7 +1311,13 @@
       .proof__p,
       .form-sub,
       .bio-p { margin-left: auto; margin-right: auto; }
-      .hero__actions { align-items: center; }
+      .hero__actions { align-items: center; flex-direction: column; width: 100%; }
+      .hero__actions .btn { width: 100%; justify-content: center; }
+      .bio-quote { text-align: left; margin-left: auto; margin-right: auto; }
+      .how-section__copy { text-align: center; }
+      .how-section__copy .lbl { justify-content: center; }
+      .how-section__copy .proof__p { text-align: center; }
+      .how-list .ind { justify-content: center; }
 
       .hero__script { font-size: .9rem !important; }
       .hero__sub    { font-size: .92rem; }
@@ -1364,7 +1376,10 @@
 
     /* ── proof section padding mobile ── */
     @media (max-width: 600px) {
-      .proof { padding: 44px 16px; }
+      .proof { padding: 44px 16px; gap: 28px; }
+      .proof__photo { max-width: 220px; aspect-ratio: 3 / 4; }
+      .proof__right { align-items: center; }
+      .proof__right .ind-grid { width: 100%; }
       .proc  { padding: 48px 16px 16px; }
       .dates { padding: 44px 16px 24px; }
       .form-wrap { margin: 0 8px 8px; padding: 40px 16px; }
