@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Recebido · Joymara Grillo</title>
+  <meta name="robots" content="noindex" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&family=Dancing+Script:wght@600&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="img/favicon.svg" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:       #E4DED4;
+      --accent:   #5A1903;
+      --dark:     #452816;
+      --text-mid: #6B5443;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--dark);
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .ty-hero {
+      position: relative;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: max(80px, calc(env(safe-area-inset-top, 0px) + 60px)) 24px
+               max(60px, calc(env(safe-area-inset-bottom, 0px) + 40px));
+      overflow: hidden;
+    }
+    .ty-hero__bg {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg,#5A1903 0%,#452816 55%,#2E1408 100%);
+      z-index: 0;
+    }
+    .ty-hero__bg::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(46,20,8,.55) 0%, rgba(69,40,22,.25) 60%, transparent 100%);
+    }
+
+    .ty-content { position: relative; z-index: 2; max-width: 560px; }
+
+    .ty-lbl {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'DM Mono', monospace;
+      font-size: .62rem;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.55);
+      margin-bottom: 20px;
+    }
+    .ty-lbl::before { content: ''; width: 20px; height: 1.5px; background: var(--bg); flex-shrink: 0; }
+
+    .ty-icon {
+      width: 72px; height: 72px;
+      background: var(--bg);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 24px;
+      font-size: 1.9rem;
+      color: var(--dark);
+      font-weight: 700;
+    }
+
+    .ty-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(3rem, 10vw, 5.5rem);
+      line-height: 1;
+      letter-spacing: .03em;
+      color: #fff;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    .ty-title span { color: var(--bg); }
+
+    .ty-sub {
+      font-size: clamp(.9rem, 2.2vw, 1.05rem);
+      font-weight: 300;
+      line-height: 1.75;
+      color: rgba(255,255,255,.78);
+      margin-bottom: 36px;
+    }
+
+    .ty-card {
+      background: rgba(255,255,255,.10);
+      border: 1px solid rgba(255,255,255,.18);
+      border-radius: 20px;
+      padding: 28px 24px;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      margin-bottom: 36px;
+      text-align: left;
+    }
+    .ty-card__title {
+      font-family: 'DM Mono', monospace;
+      font-size: .62rem;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--bg);
+      margin-bottom: 14px;
+    }
+    .ty-steps { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .ty-steps li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: .88rem;
+      font-weight: 300;
+      color: rgba(255,255,255,.80);
+      line-height: 1.5;
+    }
+    .ty-steps li::before { content: ''; width: 18px; height: 1.5px; background: var(--bg); flex-shrink: 0; margin-top: 10px; }
+
+    .ty-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: var(--bg);
+      color: var(--dark);
+      font-family: 'DM Sans', sans-serif;
+      font-size: .95rem;
+      font-weight: 700;
+      padding: 16px 36px;
+      border-radius: 14px;
+      text-decoration: none;
+      transition: background .2s, transform .2s;
+    }
+    .ty-btn:hover { background: #fff; transform: translateY(-2px); }
+
+    footer {
+      padding: 24px 20px max(20px, env(safe-area-inset-bottom));
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 6px 24px;
+      background: var(--dark);
+      border-top: 1px solid rgba(255,255,255,.06);
+    }
+    footer p {
+      font-family: 'DM Mono', monospace;
+      font-size: .58rem;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+      color: rgba(228,222,212,.45);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+<section class="ty-hero">
+  <div class="ty-hero__bg"></div>
+
+  <div class="ty-content">
+
+    <p class="ty-lbl">Joymara Grillo · Método BigBuum</p>
+
+    <div class="ty-icon">&#10003;</div>
+
+    <h1 class="ty-title">Tudo<br /><span>certo!</span></h1>
+
+    <p class="ty-sub">
+      Recebemos seus dados com sucesso.<br />
+      Nossa equipe entrará em contato em breve para entender seu objetivo e orientar os próximos passos.
+    </p>
+
+    <div class="ty-card">
+      <p class="ty-card__title">O que acontece agora</p>
+      <ul class="ty-steps">
+        <li>Nossa equipe confirma seu contato pelo WhatsApp</li>
+        <li>Você recebe a orientação inicial sobre o protocolo</li>
+        <li>Agendamos sua avaliação personalizada</li>
+        <li>A partir da avaliação, definimos o melhor caminho para o seu corpo</li>
+      </ul>
+    </div>
+
+    <a href="index.html" class="ty-btn">&larr; Voltar ao site</a>
+
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Joymara Grillo · Todos os direitos reservados</p>
+  <p>Resultados e indicações variam conforme avaliação individual.</p>
+</footer>
+
+</body>
+</html>
